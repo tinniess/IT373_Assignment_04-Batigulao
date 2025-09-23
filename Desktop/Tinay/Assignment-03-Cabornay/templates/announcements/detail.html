@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+<h1>{{ announcement.title }}</h1>
+<p id="short">{{ announcement.content|truncatechars:100 }}</p>
+<p id="full" style="display:none;">{{ announcement.content }}</p>
+<button id="toggleBtn">Read more</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const short = document.getElementById("short");
+    const full = document.getElementById("full");
+    const btn = document.getElementById("toggleBtn");
+
+    btn.addEventListener("click", () => {
+        if (full.style.display === "none") {
+            full.style.display = "block";
+            short.style.display = "none";
+            btn.textContent = "Show less";
+        } else {
+            full.style.display = "none";
+            short.style.display = "block";
+            btn.textContent = "Read more";
+        }
+    });
+});
+</script>
+{% endblock %}
