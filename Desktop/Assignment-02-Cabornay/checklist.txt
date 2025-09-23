@@ -1,0 +1,7 @@
+Checklist
+
+[✓] Python version: 3.11.4
+[✓] Virtual environment is active
+[✓] Django version: 4.2.5
+[✓] Django server runs successfully
+[✓] Git remote is set
