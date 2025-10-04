@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library App</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f8f9fa; }
+        h1, h2 { color: #333; }
+        .category, .book { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Library</h1>
+
+    <h2>Categories</h2>
+    {% for category in categories %}
+        <div class="category">
+            <strong>{{ category.name }}</strong>
+        </div>
+    {% empty %}
+        <p>No categories available.</p>
+    {% endfor %}
+
+    <h2>Books</h2>
+    {% for book in books %}
+        <div class="book">
+            <h3>{{ book.title }}</h3>
+            <p><strong>Author:</strong> {{ book.author.name }}</p>
+            <p><strong>Published:</strong> {{ book.published }}</p>
+            <p><strong>Categories:</strong> 
+                {% for cat in book.categories.all %}
+                    {{ cat.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+</body>
+</html>
